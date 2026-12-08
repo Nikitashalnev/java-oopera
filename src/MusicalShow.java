@@ -1,15 +1,15 @@
 import java.util.ArrayList;
 
 public class MusicalShow extends Show {
-    private String musicAuthor;
-    private String librettoText;
+    protected Person musicAuthor;
+    protected String librettoText;
 
     public MusicalShow(
             String title,
             int duration,
             Director director,
             ArrayList<Actor> listOfActors,
-            String musicAuthor,
+            Person musicAuthor,
             String librettoText
     ) {
         super(title, duration, director, listOfActors);

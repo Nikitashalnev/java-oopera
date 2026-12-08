@@ -1,16 +1,16 @@
 import java.util.ArrayList;
 
 public class Ballet extends MusicalShow {
-    private String choreographer;
+    private Person choreographer;
 
     public Ballet(
             String title,
             int duration,
             Director director,
             ArrayList<Actor> listOfActors,
-            String musicAuthor,
+            Person musicAuthor,
             String librettoText,
-            String choreographer
+            Person choreographer
     ) {
         super(
                 title,

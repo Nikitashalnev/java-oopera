@@ -18,40 +18,32 @@ public class Show {
         this.listOfActors = listOfActors;
     }
 
-    public void addActor(Actor newActor) {
-        for (Actor actor : listOfActors) {
-            if (actor.getName().equals(newActor.getName())
-                    && actor.getSurname().equals(newActor.getSurname())
-                    && actor.getHeight() == newActor.getHeight()) {
-                System.out.println("Этот актёр уже участвует в спектакле.");
-                return;
-            }
-        }
-
-        listOfActors.add(newActor);
-    }
-
-    public void printActors() {
-        System.out.println("Актёры спектакля «" + title + "»:");
-
-        for (Actor actor : listOfActors) {
-            System.out.println(
-                    actor.getName() + " "
-                            + actor.getSurname()
-                            + " (" + actor.getHeight() + " см)"
-            );
+    public void addActor(Actor actor) {
+        if (!listOfActors.contains(actor)) {
+            listOfActors.add(actor);
+        } else {
+            System.out.println("Этот актер уже есть");
         }
     }
 
     public void printDirector() {
         System.out.println(
-                "Режиссёр: " + director.getName() + " " + director.getSurname()
+                "Режиссёр: " + director.getName()
+                        + " " + director.getSurname()
         );
+    }
+
+    public void printActors() {
+        for (Actor actor : listOfActors) {
+            System.out.println(actor);
+        }
     }
 
     public void replaceActor(Actor newActor, String oldSurname) {
         for (int i = 0; i < listOfActors.size(); i++) {
-            if (listOfActors.get(i).getSurname().equals(oldSurname)) {
+            Actor actor = listOfActors.get(i);
+
+            if (actor.getSurname().equals(oldSurname)) {
                 listOfActors.set(i, newActor);
                 return;
             }

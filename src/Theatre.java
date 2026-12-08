@@ -3,24 +3,51 @@ import java.util.ArrayList;
 public class Theatre {
     public static void main(String[] args) {
         Actor actor1 = new Actor(
-                "Иван", "Петров", Gender.MALE, 180
+                "Иван",
+                "Петров",
+                Gender.MALE,
+                180
         );
+
         Actor actor2 = new Actor(
-                "Анна", "Смирнова", Gender.FEMALE, 170
+                "Анна",
+                "Смирнова",
+                Gender.FEMALE,
+                170
         );
+
         Actor actor3 = new Actor(
-                "Ольга", "Иванова", Gender.FEMALE, 165
+                "Ольга",
+                "Иванова",
+                Gender.FEMALE,
+                165
         );
 
         Director director1 = new Director(
-                "Алексей", "Соколов", Gender.MALE, 10
-        );
-        Director director2 = new Director(
-                "Мария", "Павлова", Gender.FEMALE, 15
+                "Алексей",
+                "Соколов",
+                Gender.MALE,
+                10
         );
 
-        String musicAuthor = "Пётр Чайковский";
-        String choreographer = "Михаил Фокин";
+        Director director2 = new Director(
+                "Мария",
+                "Павлова",
+                Gender.FEMALE,
+                15
+        );
+
+        Person musicAuthor = new Person(
+                "Пётр",
+                "Чайковский",
+                Gender.MALE
+        );
+
+        Person choreographer = new Person(
+                "Михаил",
+                "Фокин",
+                Gender.MALE
+        );
 
         Show show = new Show(
                 "Гроза",
@@ -58,16 +85,26 @@ public class Theatre {
         ballet.addActor(actor1);
         ballet.addActor(actor3);
 
+        System.out.println("Актёры обычного спектакля:");
         show.printActors();
+
+        System.out.println("Актёры оперы:");
         opera.printActors();
+
+        System.out.println("Актёры балета:");
         ballet.printActors();
 
+        System.out.println("Замена актёра в обычном спектакле:");
         show.replaceActor(actor3, actor1.getSurname());
         show.printActors();
 
+        System.out.println("Попытка заменить отсутствующего актёра:");
         opera.replaceActor(actor1, "Несуществующий");
 
+        System.out.println("Либретто оперы:");
         opera.printLibretto();
+
+        System.out.println("Либретто балета:");
         ballet.printLibretto();
     }
 }
